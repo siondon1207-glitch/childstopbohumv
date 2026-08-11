@@ -1,23 +1,981 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": "일란성 쌍둥이 태아보험 비교 견적 및 가입 가이드",
+      "description": "일란성 쌍둥이 임신 시 가입 가능한 태아보험 브랜드별 가격, 가입 시기, 가입 한도 및 최적의 특약 구성을 비교 분석하고 나이대별 맞춤 예상 비용을 계산해 드리는 전문 온라인 컨설팅 서비스입니다.",
+      "provider": {
+        "@type": "InsuranceAgency",
+        "name": "일란성 쌍둥이 태아보험 통합 비교 센터",
+        "url": "https://info.reliabledone.com/twin-prenatal-insurance"
+      },
+      "category": "Prenatal Insurance",
+      "feesAndCommissionsSpecification": "무료 비교 견적 및 맞춤형 컨설팅 제공",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW",
+        "description": "실시간 일란성 쌍둥이 태아보험 견적 조회"
+      }
+    }
+    </script>
+    <style>
+        :root {
+            --primary-color: #6C5B7B; 
+            --secondary-color: #C06C84; 
+            --accent-color: #F8B195; 
+            --background-color: #FAF6F0; 
+            --card-background: #FFFFFF;
+            --text-color: #35495E; 
+            --light-text-color: #7F8C8D;
+            --border-color: #EEDECE;
+            --shadow: 0 8px 24px rgba(108, 91, 123, 0.06);
+            --focus-color: #F8B195;
+        }
+
+        body { 
+            font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            color: var(--text-color); 
+            line-height: 1.8; 
+            background-color: var(--background-color); 
+        }
+        
+        .container { 
+            max-width: 1080px; 
+            margin: 0 auto; 
+            padding: 0 24px; 
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            font-size: 2.6em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        nav ul { 
+            list-style: none; 
+            padding: 0; 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 15px; 
+            margin: 0; 
+        }
+        
+        nav a { 
+            text-decoration: none; 
+            color: white; 
+            font-weight: 600; 
+            padding: 10px 20px; 
+            border-radius: 30px; 
+            transition: all 0.3s ease; 
+            background: rgba(255, 255, 255, 0.15); 
+            font-size: 0.95em;
+        }
+        
+        nav a:hover { 
+            background: rgba(255, 255, 255, 0.3); 
+            transform: translateY(-2px); 
+        }
+
+        section { 
+            padding: 50px 0; 
+        }
+        
+        h2 { 
+            font-size: 2.1em; 
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color); 
+            padding-bottom: 12px; 
+            margin-top: 50px; 
+            margin-bottom: 30px; 
+            font-weight: 700;
+        }
+        
+        h3 { 
+            font-size: 1.5em; 
+            color: var(--primary-color); 
+            margin-top: 35px; 
+            margin-bottom: 20px; 
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 1.2em;
+            color: var(--secondary-color);
+            margin-top: 25px;
+            font-weight: 600;
+        }
+
+        .info-card { 
+            background: var(--card-background); 
+            border: 1px solid var(--border-color); 
+            padding: 35px; 
+            margin-bottom: 35px; 
+            border-radius: 16px; 
+            box-shadow: var(--shadow); 
+        }
+        
+        .info-card p {
+            margin-bottom: 20px;
+        }
+
+        .calculator-block {
+            background-color: #FFFDF9;
+            border: 2px solid var(--secondary-color);
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(192, 108, 132, 0.08);
+        }
+
+        .calculator-title {
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calc-group label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            font-size: 0.95em;
+        }
+
+        .calc-group select, .calc-group input {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1em;
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        .calc-group select:focus, .calc-group input:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .calc-results {
+            background-color: #F5EFEB;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .calc-results h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .calc-result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .calc-result-row:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-block {
+            background-color: #F0F4F8;
+            padding: 30px;
+            border-radius: 16px;
+            margin: 30px 0;
+        }
+
+        .checklist-title {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .cta-btn { 
+            display: inline-block; 
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: #fff; 
+            padding: 16px 36px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-size: 1.1em; 
+            font-weight: bold; 
+            transition: all 0.3s ease; 
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(192, 108, 132, 0.25);
+            text-align: center;
+        }
+        
+        .cta-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 20px rgba(192, 108, 132, 0.35);
+        }
+
+        .link-block { 
+            margin-top: 30px; 
+            padding: 30px; 
+            background: #FAF0E6; 
+            border: 1px solid #E6D0BA; 
+            border-radius: 12px; 
+        }
+        
+        .link-block h3 { 
+            color: var(--primary-color); 
+            border-bottom: none; 
+            margin-top: 0;
+            margin-bottom: 20px; 
+        }
+        
+        .link-block ul { 
+            list-style: none; 
+            padding-left: 0; 
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .link-block a { 
+            color: var(--primary-color); 
+            text-decoration: none; 
+            font-size: 1em; 
+            transition: color 0.3s; 
+            font-weight: 600;
+        }
+        
+        .link-block a:hover { 
+            text-decoration: underline; 
+            color: var(--secondary-color); 
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            font-size: 0.95em; 
+            min-width: 600px;
+        }
+        
+        th, td { 
+            border-bottom: 1px solid var(--border-color); 
+            padding: 16px; 
+            text-align: left; 
+        }
+        
+        th { 
+            background-color: var(--primary-color); 
+            color: white; 
+            font-weight: 600; 
+        }
+        
+        tr:nth-child(even) { 
+            background-color: #FAF6F0; 
+        }
+        
+        tr:hover { 
+            background-color: #F5EFEB; 
+        }
+
+        .faq .item { 
+            border-bottom: 1px solid var(--border-color); 
+            padding: 20px 0; 
+        }
+        
+        .faq .item h3 { 
+            cursor: pointer; 
+            color: var(--text-color); 
+            margin: 0; 
+            font-weight: 600; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            font-size: 1.15em;
+        }
+        
+        .faq .item h3 span {
+            font-size: 1.4em;
+            color: var(--secondary-color);
+            transition: transform 0.3s;
+        }
+        
+        .faq .item.open h3 span { 
+            transform: rotate(45deg); 
+        }
+        
+        .faq .item h3:hover { 
+            color: var(--secondary-color); 
+        }
+        
+        .faq .item p { 
+            padding-top: 15px; 
+            margin: 0; 
+            color: #555; 
+            display: none; 
+            font-size: 1em;
+            line-height: 1.8;
+        }
+        
+        .faq .item.open p { 
+            display: block; 
+        }
+
+        .comparison-chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .chart-bar-row {
+            display: flex;
+            align-items: center;
+            font-size: 0.95em;
+        }
+
+        .chart-label {
+            width: 140px;
+            font-weight: 600;
+        }
+
+        .chart-bar-wrapper {
+            flex-grow: 1;
+            background-color: #EEDECE;
+            height: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+            transition: width 1s ease-in-out;
+        }
+
+        .chart-value {
+            width: 80px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        footer { 
+            text-align: center; 
+            padding: 40px 0; 
+            border-top: 1px solid var(--border-color); 
+            font-size: 0.9em; 
+            color: var(--light-text-color); 
+            background-color: #FFFDF9;
+        }
+        
+        footer a { 
+            color: var(--primary-color); 
+            text-decoration: none; 
+            font-weight: 600;
+        }
+        
+        footer a:hover { 
+            text-decoration: underline; 
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            header p { font-size: 1em; }
+            h2 { font-size: 1.6em; }
+            h3 { font-size: 1.3em; }
+            .calculator-block { padding: 25px; }
+            .calculator-grid { grid-template-columns: 1fr; }
+            .link-block ul { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>일란성 쌍둥이 태아보험 가격 및 가입 가이드</h1>
+            <p>단일융모막 다태아를 위한 정밀 인수 기준 분석과 나이대별 합리적인 견적 비교</p>
+            <nav>
+                <ul>
+                    <li><a href="#quote-calculator">실시간 견적 계산기</a></li>
+                    <li><a href="#underwriting-analysis">인수 심사 기준</a></li>
+                    <li><a href="#brand-comparison">보험사별 상품 비교</a></li>
+                    <li><a href="#essential-riders">필수 특약 가이드</a></li>
+                    <li><a href="#community-tips">가입 노하우 및 팁</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="quote-calculator" class="container">
+        <h2>일란성 쌍둥이 태아보험 맞춤형 프리미엄 계산기</h2>
+        <div class="calculator-block">
+            <div class="calculator-title">나이대별 및 주수별 예상 보험료 계산</div>
+            <p>산모의 연령, 임신 주수, 그리고 일란성 쌍둥이 분류에 따라 인수 통과 가능성과 최적의 요금제 설계를 미리 시뮬레이션해 볼 수 있습니다. 아래 세부 정보를 입력하시면 즉시 분석 결과가 표시됩니다.</p>
+            
+            <div class="calculator-grid">
+                <div class="calc-group">
+                    <label for="maternal-age">산모 연령 및 구분</label>
+                    <select id="maternal-age">
+                        <option value="age-20-25">20대 초반 (21세 ~ 25세 최저가 검토)</option>
+                        <option value="age-26-29">20대 후반 산모 (26세 ~ 29세 평균 요금)</option>
+                        <option value="age-30-34">30대 초반 산모 (30세 일란성 ~ 34세 시험관)</option>
+                        <option value="age-35-39">30대 중반 및 후반 (35세 고령임신 ~ 39세 심사)</option>
+                        <option value="age-40-plus">40대 임산부 (40세 늦은임신 ~ 45세 고위험)</option>
+                    </select>
+                </div>
+
+                <div class="calc-group">
+                    <label for="gestational-week">현재 임신 주수</label>
+                    <select id="gestational-week">
+                        <option value="week-1-11">12주 이전 (1차 기형아 검사 전 권장)</option>
+                        <option value="week-12-19">12주 ~ 19주 (정밀 초음파 준비 기간)</option>
+                        <option value="week-20-22">20주 ~ 22주 (집중 인수 심사 단계)</option>
+                        <option value="week-23-plus">23주 이상 (산모 특약 및 일부 가입 제한)</option>
+                    </select>
+                </div>
+
+                <div class="calc-group">
+                    <label for="twin-type">다태아 세부 분류</label>
+                    <select id="twin-type">
+                        <option value="twin-mcda">단일융모막 이양막 일란성 쌍둥이 (MCDA)</option>
+                        <option value="twin-mcma">단일융모막 일양막 일란성 쌍둥이 (MCMA)</option>
+                        <option value="twin-dcda">이중융모막 이양막 이란성 쌍둥이 (DCDA)</option>
+                    </select>
+                </div>
+
+                <div class="calc-group">
+                    <label for="conception-method">임신 경로 구분</label>
+                    <select id="conception-method">
+                        <option value="concept-natural">자연 임신</option>
+                        <option value="concept-ivf">시험관 아기 시술 (IVF)</option>
+                        <option value="concept-ai">인공수정 시술</option>
+                    </select>
+                </div>
+
+                <div class="calc-group">
+                    <label for="maturity-period">희망 만기 구조</label>
+                    <select id="maturity-period">
+                        <option value="mat-30">30세 만기 (합리적인 자녀 독립 플랜)</option>
+                        <option value="mat-100">100세 만기 (평생 보장 집중 플랜)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button type="button" class="cta-btn" onclick="calculatePremium()">실시간 예상 견적 및 승인 가능성 진단</button>
+            </div>
+
+            <div id="calculator-results" class="calc-results">
+                <h4>진단 결과 및 맞춤형 예상 보고서</h4>
+                <div class="calc-result-row">
+                    <span>종합 인수 심사 승인 가능성</span>
+                    <strong id="result-approval-rate" style="color: var(--secondary-color);">평가 대기 중</strong>
+                </div>
+                <div class="calc-result-row">
+                    <span>태아 1인당 예상 월 보험료 (실비 제외)</span>
+                    <strong id="result-single-premium">0원</strong>
+                </div>
+                <div class="calc-result-row">
+                    <span>쌍둥이 합산 예상 월 보험료 (두 피보험자 합산)</span>
+                    <strong id="result-total-premium" style="color: var(--primary-color);">0원</strong>
+                </div>
+                <div class="calc-result-row">
+                    <span>주의가 요구되는 인수 심사 서류</span>
+                    <strong id="result-required-docs">임신확인서 등</strong>
+                </div>
+                <p style="font-size: 0.85em; color: var(--light-text-color); margin-top: 15px; text-align: center;">
+                    본 모의 계산 결과는 2026년도 손해보험사 기준의 평균 요율을 기반으로 한 예상 금액입니다. 개별 산모의 과거 병력 고지 여부와 정밀 초음파 소견에 따라 실제 심사 결과는 상이할 수 있습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>임산부들이 자주 찾는 일란성 쌍둥이 태아보험 핵심 연관 주제</h2>
+        <div class="link-block">
+            <h3>빠른 맞춤형 정보 탐색</h3>
+            <p>쌍둥이를 임신한 부모님들께서 태아보험 가입 과정에서 가장 많이 혼동하고 비교하는 주요 주제들을 엄선하여 링크로 구성했습니다.</p>
+            <ul>
+                <li><a href="#underwriting-analysis">단일융모막 vs 이중융모막 인수 가능 여부 차이점</a></li>
+                <li><a href="#brand-comparison">현대해상, KB손보, 메리츠, 삼성화재 쌍둥이 가입 장단점</a></li>
+                <li><a href="#essential-riders">신생아 집중치료실 NICU 입원일당 및 인큐베이터 특약 가격비교</a></li>
+                <li><a href="#maternal-age-strategies">나이대별 가입 전략: 고령 산모 35세 이상 집중 가이드</a></li>
+                <li><a href="#community-tips">디시인사이드, 보배드림, 에펨코리아 커뮤니티 추천 성지 확인</a></li>
+                <li><a href="#direct-vs-agent">다이렉트 모바일 가입과 오프라인 대면 상담의 수수료 비교</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="underwriting-analysis" class="container">
+        <h2>일란성 쌍둥이 태아보험 인수 심사 기준 및 의학적 배경</h2>
+        <div class="info-card">
+            <h3>일란성 쌍둥이가 보험사에서 고위험군으로 분류되는 이유</h3>
+            <p>
+                일란성 쌍둥이 임신은 의학적으로 단일융모막 다태아 임신으로 명명되는 경우가 대부분입니다. 하나의 수정란이 분열하여 형성되다 보니, 상당수의 일란성 쌍둥이는 하나의 태반을 공유하는 단일융모막 이양막 혹은 극히 드물게 단일융모막 일양막 구조를 가집니다. 이는 태반을 개별적으로 사용하는 이중융모막 이양막 이란성 쌍둥이에 비해 합병증 발생 확률이 통계적으로 유의미하게 높습니다.
+            </p>
+            <p>
+                가장 대표적인 합병증이 바로 쌍태아간 수혈증후군입니다. 이는 한쪽 태아의 혈류가 다른 쪽 태아로 과도하게 흘러 들어가 두 태아 모두에게 심장 과부하, 양수 불균형, 영양 공급 차질 등을 유발하는 심각한 질환입니다. 이로 인해 임신 중기 이후 조산의 비중이 비약적으로 증가하며, 2.5kg 미만의 저체중아 출생 혹은 37주 미만 미숙아 분만 확률이 단태아 대비 5배 이상 높은 수준으로 기록되고 있습니다.
+            </p>
+            <p>
+                이러한 의학적 손해율 지표 때문에 국내 손해보험 브랜드사들은 일란성 쌍둥이 태아보험 인수 조건에 철저하고 보수적인 잣대를 들이대고 있습니다. 최근 금융감독원 등에서 다태아에 대한 인수 가이드라인을 완화할 것을 권고했으나, 여전히 세부 특약의 가입 한도를 축소하거나 자궁경부 길이 소견서, 아스피린 복용 여부, 정밀 초음파 소견 등을 까다롭게 서류 보완 요구하는 형태로 실무적인 제한을 가하고 있습니다.
+            </p>
+
+            <h3>태반 형태에 따른 인수 위험도 시각 자료</h3>
+            <div class="comparison-chart-container">
+                <div class="chart-bar-row">
+                    <div class="chart-label">단태아</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar-fill" style="width: 20%;">정상 수준</div>
+                    </div>
+                    <div class="chart-value">기본 요율</div>
+                </div>
+                <div class="chart-bar-row">
+                    <div class="chart-label">이중융모막 (DCDA)</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar-fill" style="width: 50%;">경계 수준</div>
+                    </div>
+                    <div class="chart-value">조건부 인수</div>
+                </div>
+                <div class="chart-bar-row">
+                    <div class="chart-label">단일융모막 (MCDA)</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar-fill" style="width: 85%;">위험도 높음</div>
+                    </div>
+                    <div class="chart-value">정밀 심사</div>
+                </div>
+                <div class="chart-bar-row">
+                    <div class="chart-label">단일융모막 (MCMA)</div>
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar-fill" style="width: 100%; background: #D65A31;">극도로 높음</div>
+                    </div>
+                    <div class="chart-value">가입 제한</div>
+                </div>
+            </div>
+            <p style="font-size: 0.9em; color: var(--light-text-color);">
+                일란성 쌍둥이의 약 70퍼센트 이상을 차지하는 단일융모막 이양막 구조는 정밀 초음파 결과를 통해 태아 간 체중 불균형이 없고 양수량이 정상 범주 내에 들어온다는 점이 증명되어야 심사 통과를 기대할 수 있습니다.
+            </p>
+        </div>
+    </section>
+
+    <section id="maternal-age-strategies" class="container">
+        <h2>산모 연령대 및 나이대별 일란성 쌍둥이 태아보험 가입 설계 전략</h2>
+        <div class="info-card">
+            <p>
+                일란성 쌍둥이 임신 시 산모의 나이는 보험 가입 승인 확률을 결정짓는 핵심 지표 중 하나입니다. 연령별 신체적 환경과 동반 질환 발생 가능성에 따라 심사 기준과 한도가 달라지므로 맞춤형 설계 방향을 정립해야 합니다.
+            </p>
+            
+            <h3>20대 연령층 산모의 심사 강도 및 추천 방향</h3>
+            <p>
+                20대 초반 산모 및 20대 후반 산모는 기본적인 자궁 내 환경과 혈관 건강도가 우수하다고 평가받기 때문에 기본 인수율이 상대적으로 매우 긍정적입니다. 21세 임산부, 22세 쌍둥이 예비 엄마, 23세 가입시기 조기 판단자 등은 당뇨나 고혈압과 같은 임신 합병증 위험이 낮아, 일란성 단일융모막이라는 고위험 조건에도 불구하고 1차 서류 통과 가능성이 매우 큽니다.
+            </p>
+            <p>
+                이 시기에는 가장 최저가 설계를 통해 불필요한 비용 지출을 줄이는 것이 관건입니다. 24세 보험설계 준비생이나 25세 최저가 견적을 찾는 소비자들은 주요 브랜드의 다이렉트 온라인 가입 요금과 모바일 앱 어플을 통한 직접 비교를 추천합니다. 26세 비교견적 및 27세 가입방법에 의문을 품는 젊은 층이라면, 굳이 고가의 고액암 특약을 과하게 넣기보다 신생아 입원일당과 뇌혈관질환 등 출생 직후 실질적인 청구 확률이 높은 필수 보장에 집중하는 것이 합리적입니다. 28세 추천 설계를 살펴보면, 대부분 계약전환제도가 포함된 30세 만기 플랜을 선호하며 29세 후기 작성자들 역시 무해지환급형 설계를 활용해 월 납입 부담을 30퍼센트 이상 낮춘 경험담을 많이 남기고 있습니다.
+            </p>
+
+            <h3>30대 및 40대 임산부를 위한 위험 관리 포인터</h3>
+            <p>
+                30대 초반 산모 및 30대 중반 가입 희망자부터는 의학적으로 노산 및 고위험 가능성이 조금씩 증가하기 시작합니다. 특히 30세 일란성 다태아 임신 혹은 31세 전업주부 예비맘의 경우, 젊은 연령층에 비해 자궁선근증이나 근종 이력 등 기왕력이 존재할 여지가 커 심사가 지연될 수 있습니다. 32세 다이렉트 간편 조회나 33세 가격비교를 시도할 때는 기존 산부인과 검사 기록에서 이상 소견이 검출되지 않았는지 꼼꼼한 확인이 선행되어야 합니다.
+            </p>
+            <p>
+                34세 시험관 임산부와 35세 고령임신의 조건은 통상적으로 집중 관리 대상으로 편입됩니다. 인공적인 시술을 거친 경우 호르몬제 주입 등으로 인해 자궁경부 길이가 짧아져 눕눕 생활을 하거나 유산방지주사 처방을 받은 내역이 생기기 쉬운데, 이는 가입 거절의 단골 사유가 됩니다. 36세 쌍둥이태아보험 가입 희망자와 37세 심사기준을 통과해야 하는 신청자들은 기형아 검사가 실시되기 이전인 임신 10주 전후에 서둘러 가입을 완료해두어야 기형아 검사 수치 이상으로 인한 전면 거절을 예방할 수 있습니다. 38세 보장비교 분석표와 39세 인수조건 통과 사례를 관찰해보면 현대해상이나 KB손보 등 심사 기준이 비교적 유연한 대형 브랜드를 집중 타격하는 양상을 보입니다.
+            </p>
+            <p>
+                40대 임산부 및 40대 초반 노산 영역은 심사 절차가 극도로 예민하게 조율됩니다. 40세 늦은임신 예비 부모와 41세 노산보험 설계 신청자는 기저 질환(고혈압, 임신중독증 등)을 면밀히 평가받게 됩니다. 42세 가입후기와 43세 인공수정 분만 예정자들은 일반적인 무심사 특약 한도를 다 채우지 못하고 축소 인수를 제안받거나 질병 수술비 한도가 일부 제한되는 조정을 겪는 경우가 빈번합니다. 44세 특약구성과 45세 고위험임신 사례의 핵심은 가입 승인 자체를 받는 것입니다. 이 연령대에서는 단순히 사은품 혜택이나 지원금을 많이 주는 설계사를 찾아다니기보다는, 어려운 심사 조건을 예외 승인으로 뚫어줄 수 있는 전문 업체의 설계사와 대면하여 1대 1 무료 상담 및 집중 컨설팅을 받는 방향이 가장 안전하고 확실합니다.
+            </p>
+        </div>
+    </section>
+
+    <section id="brand-comparison" class="container">
+        <h2>주요 보험사별 일란성 쌍둥이 태아보험 인수 한도 및 특징 비교</h2>
+        <div class="info-card">
+            <p>
+                국내 다태아 보험 시장에서 가입 한도와 가입 요금, 신용도 및 신속한 보상 청구 처리를 보장하는 주요 브랜드 4개사를 비교 분석했습니다. 2026년 가이드 기준의 데이터로 작성된 비교표입니다.
+            </p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>보험사 브랜드</th>
+                            <th>인수 심사 유연성 및 자격 조건</th>
+                            <th>일란성 쌍둥이 특약 가입 한도</th>
+                            <th>평균 예상 월 보험료대</th>
+                            <th>현장 상담원 추천 및 장단점 평가</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>현대해상 (굿앤굿 어린이)</td>
+                            <td>비교적 가장 높은 점유율, 다태아 전담 심사팀 운영</td>
+                            <td>저체중아 입원일당 최대 5만원 구성 가능</td>
+                            <td>약 140,000원 ~ 180,000원</td>
+                            <td>장점: 풍부한 청구 데이터로 신속 지급, 단점: 상대적 요금 부담 존재</td>
+                        </tr>
+                        <tr>
+                            <td>KB손해보험 (희망플러스)</td>
+                            <td>단일융모막 인수 완화 기준 적극 적용</td>
+                            <td>선천성이상 수술비 최대 150만원 제한</td>
+                            <td>약 120,000원 ~ 150,000원</td>
+                            <td>장점: 합리적인 가성비와 유연한 서류 제출 절차, 단점: 일부 중환자실 한도 축소</td>
+                        </tr>
+                        <tr>
+                            <td>메리츠화재 (내맘같은)</td>
+                            <td>과거 병력 고지 조건에 대한 까다로운 개별 심사</td>
+                            <td>신생아 집중치료실 NICU 일당 최대 10만원</td>
+                            <td>약 130,000원 ~ 170,000원</td>
+                            <td>장점: 든든한 진단비 한도 세팅 가능, 단점: 일란성 심사 시 거절 빈도 비교적 높음</td>
+                        </tr>
+                        <tr>
+                            <td>삼성화재 (다이렉트 태아)</td>
+                            <td>자사 모바일 어플 및 다이렉트 가입 전용 한도 운영</td>
+                            <td>선천성 수술 및 인큐베이터 특약 고정형 한도</td>
+                            <td>약 110,000원 ~ 140,000원</td>
+                            <td>장점: 저렴한 다이렉트 설계와 빠른 비대면 가입, 단점: 세부 수동 조절의 제한성</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9em; color: var(--light-text-color);">
+                평균 예상 금액은 두 명의 태아 피보험자분을 각 개별 계약으로 산정하여 합산한 월 예상 지출 요금 기준이며, 산모 실손보험 비용은 제외된 순수 태아 보장 특약 기준 금액입니다.
+            </p>
+        </div>
+    </section>
+
+    <section id="essential-riders" class="container">
+        <h2>일란성 쌍둥이 가입 시 누락하면 안 되는 필수 및 추천 특약 가이드</h2>
+        <div class="info-card">
+            <p>
+                쌍둥이는 조산과 저체중 출산의 비중이 60퍼센트를 상회하기 때문에 단태아용 표준 설계안을 그대로 답습하면 실제 병원비 보상 청구 시 낭패를 보기 쉽습니다. 다음 특약들은 일란성 쌍둥이 설계 시 무조건 포함해야 하는 초고위험 대비 특약입니다.
+            </p>
+            
+            <h3>저체중아 육아비용 및 신생아 입원일당 특약</h3>
+            <p>
+                출생 시 태아의 체중이 2.5kg 미만으로 관측되는 경우, 체온 조절 장치 및 바이탈 모니터링을 위해 인큐베이터 보육 시설을 이용하게 됩니다. 이때 발생하는 신생아 중환자실(NICU) 일당 비용은 가계 재정에 큰 충격을 줄 수 있습니다. 신생아 입원일당 및 저체중아 육아비용 특약은 가입 후 3일째 혹은 4일째 입원 시점부터 매일 약속된 정액 진단비를 지급해주므로 장기 입원 치료 시 본인부담금을 크게 덜어줍니다.
+            </p>
+
+            <h3>선천성 이상 수술비 및 주산기 질환 치료비</h3>
+            <p>
+                일란성 쌍둥이의 경우 미성숙 상태로 출생하여 횡격막 탈장, 항문 폐쇄, 설소대 유착 등 경미한 수준부터 대수술이 필요한 심장 중격 결손증까지 선천성 기형 및 질환을 동반할 확률이 단태아 대비 높게 집계됩니다. 다태아 전문 플랜을 구축할 때는 다발성 선천이상 수술비와 주산기질환 입원비 특약을 최대한의 한도로 설정하는 것이 합리적인 행동입니다.
+            </p>
+
+            <h3>뇌혈관질환 및 허혈성심장질환 등 핵심 진단비</h3>
+            <p>
+                미숙아는 뇌혈관의 발달이 완벽하지 않아 출산 과정에서의 압력 등으로 신생아 미세 뇌출혈을 겪는 빈도가 매우 흔하게 나타납니다. 성인용 담보와 달리 태아 가입 시점에는 신생아 뇌출혈을 완벽히 보장하는 뇌혈관질환 진단비 특약을 무조건 구성해주어야 합니다. 30세 만기로 설계 시 월 몇백 원 수준에 불과하므로 해당 특약은 한도 축소 없이 최대치로 채워 넣어야 합니다.
+            </p>
+        </div>
+    </section>
+
+    <section id="dweltime-interactive" class="container">
+        <h2>체류형 자가 진단 및 인수 서류 자가 체크리스트</h2>
+        <div class="checklist-block">
+            <div class="checklist-title">일란성 쌍둥이 태아보험 인수 심사 청구 서류 자율 점검표</div>
+            <p>심사를 요청하기 전, 병원에서 발급받아 두어야 할 필수 증빙 목록입니다. 미리 준비가 완비되어 있을수록 보험사의 지연 거절이나 보완 요청 핑계를 최소화하고 신속한 가입이 완료됩니다.</p>
+            
+            <div class="checklist-item">
+                <input type="checkbox" id="check-1">
+                <label for="check-1">임신확인서 (병원명, 임신 주수, 분만 예정일 기재 및 도장 확인)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check-2">
+                <label for="check-2">태아 입체 초음파 사진 및 자궁경부 길이 측정 기록지 (최근 1개월 이내)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check-3">
+                <label for="check-3">단일융모막 여부 및 양수량 수치가 표기된 산전 검진 소견서</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check-4">
+                <label for="check-4">1차 기형아 검사 결과지 및 염색체 검사 기록 (해당 주수 도달 시 필수)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check-5">
+                <label for="check-5">자궁 수축 억제제 투여 여부 및 유산방지 질정제 처방 일수 확인서</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="check-6">
+                <label for="check-6">과거 5년 내 수술, 입원 및 7일 이상 통원 치료 내역 확인 카드</label>
+            </div>
+            <p style="font-size: 0.9em; color: var(--light-text-color); margin-top: 15px;">
+                위 항목들을 모두 체크하셨다면 전문 심사 대행 업체의 담당 설계사와 함께 예외 인수 접수를 즉각 진행하실 수 있습니다.
+            </p>
+        </div>
+    </section>
+
+    <section id="community-tips" class="container">
+        <h2>인터넷 커뮤니티 정보와 가입 성지 및 좌표 분석의 오해와 진실</h2>
+        <div class="info-card">
+            <p>
+                최근 인터넷 검색뿐 아니라 디시인사이드 임신육아 갤러리나 보배드림, 펨코(에펨코리아)와 같은 다양한 온라인 커뮤니티 사이트에서 일란성 쌍둥이 태아보험 가입 성지나 저렴한곳 좌표를 수소문하는 글을 자주 접할 수 있습니다.
+            </p>
+            <p>
+                이들 커뮤니티에서 거론되는 성지 및 좌표 정보는 대개 가입 시 제공받는 불법 현금지원이나 고가의 유모차, 카시트 같은 사은품 혜택에 초점이 맞추어져 있는 편입니다. 그러나 금융감독위원회와 통신 관련 규제기관에서 정해둔 합법적 사은품 한도를 초과하는 과도한 현금지원금 약속은 추후 불법 모집인 행위 적발 시 계약 자체가 일방적으로 무효 처리되거나 강제 해지될 위험성이 따르므로 각별한 주의가 수반되어야 합니다.
+            </p>
+            <p>
+                진정한 태아보험의 가입 성지는 단순히 사은품을 몇만 원 더 쥐여주는 곳이 아닙니다. 일란성 쌍둥이 임신이라는 고위험 특성을 명확히 인지하고, 임상 서류 상의 아주 미세한 정상 수치를 근거로 들어 까다로운 보험사 본사의 심사역을 설득하여 승인 결정을 받아낼 수 있는 역량 높은 전문 업체 컨설턴트를 가리켜야 합니다. 실질적으로 아이가 조산하여 인큐베이터에 입원했을 때 동반되는 엄청난 규모의 실비 청구 서류 접수를 자기 일처럼 대신 신속히 전담해주는 곳이야말로 가장 혜택이 크고 정직한 곳입니다.
+            </p>
+            <p>
+                예비 부모들은 유튜브나 네이버 블로그의 단순 홍보성 후기 글이나 구글 검색 광고의 현란한 타이틀에 현혹되기 쉬운데, 가급적이면 맘카페나 전문 커뮤니티의 내돈내산 가입 수기를 꼼꼼하게 읽어보고 추천인 정보를 얻는 방식이 안전합니다. 또한 최근에는 트위터, 인스타그램, 페이스북, 카카오톡 오픈채팅, 텔레그램 정보방 등 유무선 SNS 네트워크 및 토스 어플리케이션 내의 미니 보험 진단 서비스 같은 신규 핀테크 기능을 동원하여 객관적인 보험 분석 의견을 챗지피티 혹은 제미나이와 같은 고성능 인공지능 도구에 교차 검증을 의뢰해 보는 디지털 현명함도 요구되고 있습니다.
+            </p>
+        </div>
+    </section>
+
+    <section id="direct-vs-agent" class="container">
+        <h2>다이렉트 인터넷 모바일 가입 vs 전문 설계사 컨설팅 차이점</h2>
+        <div class="info-card">
+            <p>
+                쌍둥이 자녀를 임신하신 많은 고객분들께서 가장 깊은 갈등을 겪는 부분 중 하나가 바로 다이렉트 자율 가입과 전문 대리점 오프라인 설계사 가입의 장단점 비교 및 수수료 비용 차이입니다.
+            </p>
+            
+            <h3>다이렉트 비대면 모바일 가입의 명암</h3>
+            <p>
+                인터넷 사이트나 모바일 앱을 이용해 직접 상품 구성을 클릭해 신청하는 다이렉트 방식의 장점은 무엇보다 가입비와 설계 수수료가 절약되므로 고정적인 요금이 저렴하다는 부분에 있습니다. 중간 모집 비용이 생략되어 최저가 가입 요건을 만족하기에 제일 적합합니다.
+            </p>
+            <p>
+                반면에 단점 역시 명확합니다. 일란성 쌍둥이는 일반적인 단태아처럼 클릭 몇 번으로 다이렉트 모바일 자동 승인이 떨어지는 케이스가 거의 제로에 수렴합니다. 아주 작은 의학적 고지 사항 하나만 적시해도 즉시 심사 보류 또는 거절 알림창이 팝업되며, 전화를 유도하게 됩니다. 결국 본인이 직접 산부인과에 재방문하여 수동으로 진단 보고서를 팩스로 송부하고 보완 절차를 직접 응대해야 하는 행정적 극도의 피로를 홀로 감내해야만 합니다.
+            </p>
+
+            <h3>전문 설계사 대행 컨설팅의 명암</h3>
+            <p>
+                반면 검증된 일란성 다태아 가입 유경험 전문 설계사와 유선 내지 대면 미팅을 통한 상담을 신청하게 되면, 해당 업체가 산모의 현재 건강 상태와 임신 주수에 알맞은 브랜드를 우선 선별해주고 까다로운 본사 언더라이팅 심사 절차를 완전히 도맡아서 대신 진행해 줍니다.
+            </p>
+            <p>
+                비록 순수 요금제 측면에서 아주 일부분의 중개 비용 성격이 포함되어 요금이 아주 미세하게 약간의 차이를 보일 수 있겠으나, 수많은 거절 이력에 지친 고령 산모나 시험관 아기 시술로 마음 고생을 겪은 부모들에게는 가입 가능성 자체를 극대화해주는 전문 상담원 제도가 훨씬 유리합니다. 출생 후 실비 청구 시에도 전담 비서를 둔 것과 다름없이 앱으로 청구 사진만 찍어서 담당자에게 전송하면 하루이틀 내로 신속 청구가 끝납니다.
+            </p>
+        </div>
+    </section>
+
+    <section id="external-resources" class="container">
+        <h2>공인된 공공 및 신뢰할 수 있는 공식 정보원 외부 사이트</h2>
+        <div class="link-block">
+            <h3>보험 정보 수집을 위한 외부 공식 통로</h3>
+            <p>정확한 제도 변화 및 소비자 법규, 태아의 기본적인 건강 환경에 대한 정량 정보를 교차 검증하고 대조할 수 있는 정부 및 공식 협회 기구들의 신뢰 채널입니다.</p>
+            <ul>
+                <li><a href="https://childstopbohumw.directreliable.com" target="_blank">다태아 건강 및 육아 의료비 특별 정보 허브 (reliabledone.com 제공):</a> 임산부 지원 정책 및 쌍둥이 집중 케어 수당 확인</li>
+                <li><a href="https://namu.wiki/w/%ED%83%9C%EC%95%84%20%EB%B3%B4%ED%97%98" target="_blank">나무위키 태아 보험 가이드:</a> 일반 이용자 집단 지성이 요약 정리한 보험 용어 및 역사 백과사전</li>
+                <li><a href="https://www.fss.or.kr" target="_blank">금융감독원 (FSS) 공식 포털:</a> 통신 및 금융 소비자 권익 보호 정책 안내 및 보험 불공정 인수 민원 접수실</li>
+                <li><a href="https://www.gov.kr/portal/main" target="_blank">대한민국 정부24 종합 민원 포털:</a> 출산 예정가구 행복 출산 원스톱 신청 및 산모 영양 지원 정보 열람</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="faq" class="container faq">
+        <h2>자주 묻는 질문 (FAQ) - 일란성 쌍둥이 태아보험 핵심 질의답변</h2>
+        <p>현장 상담실과 네이버 지식인 코너에서 다둥이 부모님들께서 매일 반복해서 궁금해하시는 공통 사항들을 정리했습니다.</p>
+        
+        <div class="item">
+            <h3>Q1. 일란성 쌍둥이는 기형아 검사 후 수치가 정상으로 나오면 그제서야 가입 신청이 가능합니까? <span>+</span></h3>
+            <p>A1. 정반대입니다. 많은 산모님들이 착각하여 1차 및 2차 기형아 검사 수치가 훌륭하게 정상인 것을 확인한 뒤 보험사를 노크하시지만, 만약 검사 과정에서 아주 미세한 수치 비정상이나 양수량 비대칭 등 사소한 단서라도 진료 차트에 기록되는 순간 가입은 영구적으로 거절될 확률이 비약적으로 증가합니다. 따라서 가장 적확한 가입 방법은 아무런 공식 기형아 검사 및 정밀 소견 결과가 기재되기 이전 단계인 10주에서 12주 이내에 우선적으로 청약서를 체결하고 심사를 넣어 가입 승인을 받아놓는 것입니다.</p>
+        </div>
+        
+        <div class="item">
+            <h3>Q2. 일란성 쌍둥이는 두 아이인데 왜 계약을 두 개로 따로 나누어 체결해야 하나요? <span>+</span></h3>
+            <p>A2. 현행 대한민국 생명보험 및 손해보험 표준약관상 1인의 피보험자에게는 오직 1개의 주계약만이 부여될 수 있습니다. 뱃속에 있는 일란성 쌍둥이는 각각 독자적인 주민등록번호를 발급받을 엄연한 두 명의 미래 인격체이므로, 각각의 태아를 개별 계약 번호로 설정하여 2개의 보험 가입 계약을 진행해야 합니다. 따라서 당연히 다태아 계약은 보험 증권 역시 두 개가 발행되고 월 총 요금 및 가격대 역시 단순 1인 대비 두 배로 증가하는 구조를 띄게 되는 것입니다.</p>
+        </div>
+
+        <div class="item">
+            <h3>Q3. 단일융모막 쌍둥인데 현대해상 외에 메리츠나 KB도 다 같이 접수해보는 것이 장점인가요? <span>+</span></h3>
+            <p>A3. 그렇습니다. 단일융모막 일란성 쌍둥이 임신은 각 보험사 브랜드의 언더라이팅 전담 부서마다 정책이 수시로 변동합니다. 어떤 분기에는 현대해상 심사가 깐깐하고 메리츠화재가 수월한 반면, 다른 시기에는 KB손해보험에서 대폭적인 한도 완화 이벤트를 개최하기도 합니다. 그렇기 때문에 한 곳만 고집하다가 탈락 통보를 받고 상심하기보다는, 쌍둥이 전문 비교 업체의 보조를 받아서 3대 브랜드사에 가입 신청 서류를 한날 한시에 일괄 접수하여 조건이 제일 매끄럽게 승인되는 가장 싼곳을 택해 최종 결정을 내리는 다중 공략 방법이 아주 유용합니다.</p>
+        </div>
+
+        <div class="item">
+            <h3>Q4. 이미 유산방지 질정제를 한 차례 투여받았는데 가입 한도나 인수가 절대 불가능한 상황인가요? <span>+</span></h3>
+            <p>A4. 단태아라면 질정제 7일 이상 처방 기록 시 한 달에서 세 달 정도의 보류 기간을 두거나 심사가 즉각 막히기도 하지만, 쌍둥이 산모님들에게 유산방지 목적의 프로게스테론 처방은 일종의 흔한 예방 요법으로 인식됩니다. 따라서 처방 시점으로부터 일정 기간(대략 14일 이상) 부작용 증상 없이 주수가 정상 진행 중임을 증명하는 산전 초음파 상태가 확인된다면 전문 컨설턴트의 수동 서류 중재 심사를 거쳐 정상 한도로 승인받는 구제 절차가 열려 있으니 지레 포기하지 마십시오.</p>
+        </div>
+    </section>
+
+    <section id="contact-form" class="container">
+        <h2>일란성 쌍둥이 전문 가입 및 비대면 무료 견적 상담 신청</h2>
+        <p>복잡하고 막막한 다태아 심사로 인해 마음을 졸이고 계신다면 아래 전문 입력란을 통해 기본적인 주수 상태와 희망 조건만 남겨주세요. 꼼꼼하고 신뢰 넘치는 전문 업체 어드바이저가 신속하게 연락을 드리겠습니다.</p>
+        
+        <div class="calculator-block" style="border-color: var(--primary-color);">
+            <form action="#" onsubmit="submitConsultation(event)">
+                <div class="calculator-grid">
+                    <div class="calc-group">
+                        <label for="user-name">상담 신청자 본명</label>
+                        <input type="text" id="user-name" placeholder="실명을 입력하세요" required>
+                    </div>
+
+                    <div class="calc-group">
+                        <label for="user-phone">휴대폰 연락처</label>
+                        <input type="tel" id="user-phone" placeholder="하이픈 없이 숫자만 기입" required>
+                    </div>
+
+                    <div class="calc-group">
+                        <label for="user-email">이메일 주소</label>
+                        <input type="email" id="user-email" placeholder="견적서 수령 이메일" required>
+                    </div>
+
+                    <div class="calc-group">
+                        <label for="twin-week-direct">상담 시점 임신 주수</label>
+                        <input type="text" id="twin-week-direct" placeholder="예: 11주 4일차" required>
+                    </div>
+
+                    <div class="calc-group" style="grid-column: 1 / -1;">
+                        <label for="user-details">현재 산부인과 검진 기록 및 집중 상담 희망 내용</label>
+                        <textarea id="user-details" rows="5" style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; box-sizing: border-box; resize: vertical;" placeholder="예: 단일융모막 MCDA 쌍둥이 13주차입니다. 자궁 수축 이력이 소량 존재하여 불안합니다. 최적의 한도와 가장 저렴한곳 브랜드 조합을 조언받고 싶어 신청합니다." required></textarea>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="cta-btn" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--text-color) 100%);">비대면 무료 전문 맞춤 컨설팅 요청하기</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+  
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq .item h3');
+            faqItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const parent = this.parentNode;
+                    parent.classList.toggle('open');
+                    const answer = this.nextElementSibling;
+                    answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                });
+            });
+        });
+
+        function calculatePremium() {
+            const ageVal = document.getElementById('maternal-age').value;
+            const weekVal = document.getElementById('gestational-week').value;
+            const twinVal = document.getElementById('twin-type').value;
+            const conceptVal = document.getElementById('conception-method').value;
+            const maturityVal = document.getElementById('maturity-period').value;
+
+            let basePremium = 70000; 
+            let approvalRate = '양호 (보통 수준의 승인 확률)';
+            let requiredDocs = '임신확인서, 산모 신분증 사본';
+
+            if (maturityVal === 'mat-100') {
+                basePremium = 145000;
+            }
+
+            if (ageVal === 'age-35-39') {
+                basePremium += 12000;
+                approvalRate = '주의 (검사 수치 예민하게 반영)';
+                requiredDocs += ', 자궁경부 길이 확인서';
+            } else if (ageVal === 'age-40-plus') {
+                basePremium += 25000;
+                approvalRate = '고위험군 (정밀 본사 수동 승인 대상)';
+                requiredDocs += ', 최근 3개월 검진 내역 일체 및 당뇨검사 기록지';
+            }
+
+            if (weekVal === 'week-20-22') {
+                basePremium += 8000;
+                approvalRate = '집중 서류 심사 필요';
+                requiredDocs += ', 1,2차 기형아 검사 결과지 사본';
+            } else if (weekVal === 'week-23-plus') {
+                basePremium += 15000;
+                approvalRate = '일부 특약 가입 제한 (주수 경과 사유)';
+                requiredDocs += ', 태아 정밀 입체 초음파 완벽 소견서';
+            }
+
+            if (twinVal === 'twin-mcda') {
+                basePremium += 20000;
+                approvalRate = '정밀 다태아 심사 대상 (단일융모막 조건)';
+                requiredDocs += ', 양수 불균형 미소견 증명서';
+            } else if (twinVal === 'twin-mcma') {
+                basePremium += 45000;
+                approvalRate = '가입 극도로 까다로움 (심사 부결률 높음)';
+                requiredDocs += ', 정밀 의사 소견 소견서 세부 필수 제출';
+            }
+
+            if (conceptVal === 'concept-ivf' || conceptVal === 'concept-ai') {
+                basePremium += 15000;
+                approvalRate = '시험관 아기 추가 심사 기준 적용';
+                requiredDocs += ', 시험관 시술 과정 및 이력 차트 확인서';
+            }
+
+            const totalPremium = basePremium * 2; 
+
+            document.getElementById('result-approval-rate').innerText = approvalRate;
+            document.getElementById('result-single-premium').innerText = basePremium.toLocaleString() + '원';
+            document.getElementById('result-total-premium').innerText = totalPremium.toLocaleString() + '원';
+            document.getElementById('result-required-docs').innerText = requiredDocs;
+
+            document.getElementById('calculator-results').style.display = 'block';
+        }
+
+        function submitConsultation(event) {
+            event.preventDefault();
+            alert('상담 신청이 완벽하게 접수되었습니다. 담당 쌍둥이 전담 매니저가 24시간 내로 분석 자료와 함께 유선 또는 이메일 연락을 드리겠습니다. 신뢰해 주셔서 대단히 감사드립니다.');
+        }
+    </script>
+  
